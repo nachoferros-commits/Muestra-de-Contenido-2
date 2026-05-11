@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta de Contenido</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eeedf7;
+    --card-bg: #e8e6f5;
+    --purple-dark: #2d2a6e;
+    --purple-mid: #4a4580;
+    --purple-light: #7b75b5;
+    --text-body: #3a3760;
+    --tag-color: #5a55a0;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 60px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    color: var(--purple-dark);
+    text-align: center;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+
+  .hint {
+    font-size: 0.82rem;
+    color: var(--purple-light);
+    text-align: center;
+    margin-bottom: 32px;
+    letter-spacing: 0.02em;
+  }
+
+  /* CAROUSEL */
+  .carousel-wrapper {
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+  }
+
+  .carousel {
+    overflow: hidden;
+    border-radius: 28px;
+  }
+
+  .slides {
+    display: flex;
+    transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .slide {
+    min-width: 100%;
+    background: var(--card-bg);
+    border-radius: 28px;
+    padding: 56px 36px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    min-height: 320px;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .slide-tag {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--purple-light);
+    text-transform: uppercase;
+  }
+
+  .slide-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 4vw, 1.7rem);
+    color: var(--purple-dark);
+    line-height: 1.25;
+    font-weight: 700;
+  }
+
+  .slide-desc {
+    font-size: 0.95rem;
+    color: var(--text-body);
+    line-height: 1.6;
+    font-weight: 300;
+    max-width: 280px;
+  }
+
+  /* DOTS */
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 24px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: #c5c2e0;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .dot.active {
+    width: 24px;
+    background: var(--purple-dark);
+  }
+
+  /* NAV ARROWS */
+  .nav-arrows {
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    top: 50%;
+    left: -16px;
+    right: -16px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .arrow {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--white);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: all;
+    box-shadow: 0 2px 10px rgba(45,42,110,0.15);
+    color: var(--purple-dark);
+    font-size: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .arrow:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 16px rgba(45,42,110,0.22);
+  }
+
+  .arrow:disabled {
+    opacity: 0.3;
+    cursor: default;
+    transform: none;
+  }
+
+  /* COPY SECTION */
+  .copy-section {
+    width: 100%;
+    max-width: 420px;
+    background: var(--white);
+    border-radius: 20px;
+    padding: 28px 28px 24px;
+    margin-top: 24px;
+    box-shadow: 0 2px 16px rgba(45,42,110,0.07);
+  }
+
+  .copy-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--purple-light);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .copy-text {
+    font-size: 0.93rem;
+    color: var(--text-body);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .copy-text p { margin-bottom: 14px; }
+  .copy-text p:last-of-type { margin-bottom: 0; }
+
+  .hashtags {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .hashtag {
+    font-size: 0.82rem;
+    color: var(--tag-color);
+    font-weight: 500;
+  }
+
+  /* Swipe animation hint */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 { animation: fadeIn 0.6s ease both; }
+  .carousel-wrapper { animation: fadeIn 0.6s 0.1s ease both; }
+  .copy-section { animation: fadeIn 0.6s 0.2s ease both; }
+</style>
+</head>
+<body>
+
+<h1>Propuesta de Contenido</h1>
+<p class="hint">Toca la imagen para ver las placas</p>
+
+<div class="carousel-wrapper">
+  <div class="carousel">
+    <div class="slides" id="slides">
+
+      <div class="slide">
+        <span class="slide-tag">Bienestar</span>
+        <h2 class="slide-title">5 señales de que ir a terapia te ayudaría</h2>
+        <p class="slide-desc">(Incluso si crees que hoy estás bien)</p>
+      </div>
+
+      <div class="slide">
+        <span class="slide-tag">Señal 01</span>
+        <h2 class="slide-title">El "Piloto Automático"</h2>
+        <p class="slide-desc">Haces todo lo que debes, pero no estás presente. Los días pasan sin dejar huella de disfrute real.</p>
+      </div>
+
+      <div class="slide">
+        <span class="slide-tag">Señal 02</span>
+        <h2 class="slide-title">Reactividad emocional</h2>
+        <p class="slide-desc">Pequeños problemas te generan un enojo o angustia desproporcionada. Tu reserva mental está al límite.</p>
+      </div>
+
+      <div class="slide">
+        <span class="slide-tag">Señal 03</span>
+        <h2 class="slide-title">Cansancio del alma</h2>
+        <p class="slide-desc">No es falta de sueño. Es ese peso mental que no se quita aunque descanses todo el fin de semana.</p>
+      </div>
+
+      <div class="slide">
+        <span class="slide-tag">Señal 04</span>
+        <h2 class="slide-title">Miedo a los límites</h2>
+        <p class="slide-desc">Te genera culpa decir "no". Priorizarte te hace sentir que estás fallando a los demás.</p>
+      </div>
+
+      <div class="slide">
+        <span class="slide-tag">Señal 05</span>
+        <h2 class="slide-title">Pérdida de interés</h2>
+        <p class="slide-desc">Cosas que antes te daban placer ahora te dan indiferencia. No es pereza, es falta de conexión.</p>
+      </div>
+
+      <div class="slide">
+        <span class="slide-tag">Reflexión</span>
+        <h2 class="slide-title">La terapia es prevención</h2>
+        <p class="slide-desc">Es el espacio para conocerte antes de que los susurros se conviertan en gritos.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-arrows">
+    <button class="arrow" id="prev" onclick="changeSlide(-1)">&#8592;</button>
+    <button class="arrow" id="next" onclick="changeSlide(1)">&#8594;</button>
+  </div>
+
+  <div class="dots" id="dots"></div>
+</div>
+
+<div class="copy-section">
+  <p class="copy-label">Texto de la publicación (Copy)</p>
+  <div class="copy-text">
+    <p>¿Alguna vez sentiste que "no tenés derecho" a estar mal porque no te pasó nada grave? 💡</p>
+    <p>Existe la idea de que al psicólogo se va solo cuando hay una crisis. Pero la realidad es que el espacio terapéutico es, ante todo, un lugar de prevención y autoconocimiento.</p>
+    <p>A veces, las señales no son gritos; son pequeños susurros del cuerpo que ignoramos en el día a día. ¿Te sentís identificado con alguna de estas placas?</p>
+    <p>El bienestar real empieza cuando nos permitimos parar y preguntar: ¿Cómo estoy de verdad? 👇</p>
+  </div>
+  <div class="hashtags">
+    <span class="hashtag">#SaludMental</span>
+    <span class="hashtag">#Bienestar</span>
+    <span class="hashtag">#Psicologia</span>
+    <span class="hashtag">#Autocuidado</span>
+    <span class="hashtag">#Terapia</span>
+  </div>
+</div>
+
+<script>
+  const slidesEl = document.getElementById('slides');
+  const dotsEl = document.getElementById('dots');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  const total = slidesEl.children.length;
+  let current = 0;
+
+  // Create dots
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  }
+
+  function goTo(n) {
+    current = Math.max(0, Math.min(n, total - 1));
+    slidesEl.style.transform = `translateX(-${current * 100}%)`;
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function changeSlide(dir) { goTo(current + dir); }
+
+  // Touch/swipe support
+  let startX = 0;
+  slidesEl.addEventListener('touchstart', e => startX = e.touches[0].clientX, { passive: true });
+  slidesEl.addEventListener('touchend', e => {
+    const diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) changeSlide(diff > 0 ? 1 : -1);
+  });
+
+  goTo(0);
+</script>
+</body>
+</html>
